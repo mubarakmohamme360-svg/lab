@@ -1,0 +1,11 @@
+---
+- name: Install tree and vim-enhanced
+  hosts: all
+  tasks:
+    - name: Install tree and vim-enhanced
+      ansible.builtin.dnf:
+        name: 
+          - tree
+          - vim-enhanced
+        state: present
+        
