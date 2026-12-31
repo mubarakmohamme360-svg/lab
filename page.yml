@@ -1,0 +1,13 @@
+---
+- name: Create /var/www/html/index.html on web
+  hosts: web
+  tasks:
+   - name: create index.html with content
+     ansible.builtin.copy:
+       content: Hello from Ansible
+       dest: /var/www/html/index.html
+
+   - name: check status code 200
+     ansible.builtin.uri:
+       url: http://localhost
+       status_code: 200
