@@ -1,0 +1,133 @@
+# Prep Lab for Ansible Beginners — Practice Exam
+
+**Duration:** 2 hours  **Tasks:** 15  **Passing score:** 70% (11 of 15)
+
+---
+
+## Exam environment
+
+| Role | Hostname | IP address |
+|---|---|---|
+| Control node | `mainbox` | 10.0.0.100 |
+| Managed node | `servera` | 10.0.0.101 |
+| Managed node | `serverb` | 10.0.0.102 |
+| Managed node | `serverc` | 10.0.0.103 |
+
+- Work as user **`student`** on the control node.
+- `student` can log in to every managed node with an SSH key and has passwordless `sudo`.
+- Software repositories are already configured on all managed nodes.
+
+## Instructions
+
+1. All work must be saved in **`/home/student/lab`**. Files outside this directory are not graded.
+2. Use **exactly** the file names, paths, group names and text given in each task. Graders check them literally.
+3. Every playbook must be **idempotent**: running it a second time must report `changed=0`.
+4. Unless a task says otherwise, playbooks must run with a plain `ansible-playbook <file>`: no extra options.
+5. You may use `ansible-doc` and the documentation installed on the system. Internet access is not permitted.
+6. Your work is graded on the final state of the systems. **Your work may be checked after a reboot of all managed nodes.**
+
+---
+
+## Section 1 — Environment setup
+
+### Task 1 — Configuration file *(Required for all other tasks)*
+Create `/home/student/lab/ansible.cfg` so that:
+- the inventory file is `/home/student/lab/inventory`
+- Ansible connects to managed nodes as `student`
+- privilege escalation uses `sudo` to become `root`, **without** prompting for a password
+
+### Task 2 — Inventory
+Create the static inventory `/home/student/lab/inventory`:
+- `servera` is a member of group **`web`**
+- `serverb` is a member of group **`db`**
+- `serverc` is a member of group **`test`**
+- group **`prod`** contains the groups `web` and `db` as child groups
+
+### Task 3 — Ad hoc commands
+Without writing a playbook, use ad hoc commands to:
+- test connectivity to **all** managed nodes with the `ping` module
+- display the uptime of the nodes in group **`prod` only**
+
+Save both commands, one per line, in `/home/student/lab/adhoc.sh`.
+
+---
+
+## Section 2 — Playbook basics
+
+### Task 4 — Install packages
+Create `packages.yml`, which installs **`tree`** and **`vim-enhanced`** on **all** managed nodes.
+
+### Task 5 — Web server
+Create `web.yml`, which does the following on hosts in group **`web`**:
+- install `httpd`
+- start the `httpd` service
+- enable `httpd` to start at boot
+
+### Task 6 — Web content
+Create `page.yml`, which does the following on hosts in group **`web`**:
+- create `/var/www/html/index.html` containing exactly: `Hello from Ansible`
+- verify, **from the managed node itself**, that `http://localhost` returns HTTP status **200**. The playbook must fail if it does not.
+
+### Task 7 — Directory
+Create `folder.yml`, which creates the directory `/opt/lab` on **all** managed nodes with:
+- owner `root`, group `root`
+- permissions `0755`
+
+### Task 8 — Message of the day
+Create a local file `/home/student/lab/files/motd` containing exactly: `Managed by Ansible`
+
+Create `motd.yml`, which copies this file to `/etc/motd` on **all** managed nodes with permissions `0644`.
+
+---
+
+## Section 3 — Users, variables and loops
+
+### Task 9 — Group and user
+Create `user.yml`, which does the following on **all** managed nodes:
+- create the group **`devops`**
+- create the user **`anna`**, with `devops` as a **supplementary** group. `anna`'s primary group must not be `devops`.
+
+### Task 10 — Variables
+Create `vars.yml`, which:
+- defines a variable named **`pkg`** with the value **`tmux`**
+- uses that variable to install the package on hosts in group **`test` only**
+
+The package name must not appear anywhere in the task itself, only in the variable.
+
+### Task 11 — Loops
+Create `loop.yml`, which uses **a single task with a loop** to create the users **`bob`**, **`carl`** and **`dina`** on hosts in group **`db`**.
+
+---
+
+## Section 4 — Facts, conditionals, templates and handlers
+
+### Task 12 — Facts
+Create `facts.yml`, which displays, for **every** managed node:
+- its hostname
+- its total memory in megabytes
+
+### Task 13 — Conditionals
+Create `when.yml`, which runs against **all** managed nodes but creates `/root/prod.txt` containing `production` **only** on nodes that belong to group **`prod`**. On every other node the task must be skipped.
+
+### Task 14 — Templates
+Create the Jinja2 template `/home/student/lab/templates/info.j2` and the playbook `template.yml`. The playbook must use the template to create `/etc/info.txt` on **all** managed nodes. The file must show that node's own:
+- hostname
+- IPv4 address
+- operating system name and version
+
+The values must come from Ansible facts, not be typed in.
+
+### Task 15 — Handlers
+Create `handler.yml`, which does the following on hosts in group **`web`**:
+- create `/etc/httpd/conf.d/lab.conf` containing the line `ServerName servera`
+- restart `httpd` **only when that file changes**, using a handler
+
+---
+
+## Before you finish
+- [ ] Every playbook passes `ansible-playbook --syntax-check`.
+- [ ] Every playbook reports `changed=0` on its second run.
+- [ ] All file names match the tasks exactly.
+- [ ] Services that must run at boot are **enabled**, not just started.
+
+*End of exam.*
