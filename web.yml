@@ -1,0 +1,14 @@
+---
+- name: Install httpd on web
+  hosts: web
+  tasks:
+    - name: install httpd 
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: start and enable httpd
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
