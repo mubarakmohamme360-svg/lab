@@ -1,5 +1,5 @@
 ---
-- name: Install tree and vim-enhanced
+- name: Install tree and vim-enhanced fix
   hosts: all
   tasks:
     - name: Install tree and vim-enhanced
@@ -8,4 +8,3 @@
           - tree
           - vim-enhanced
         state: present
-        
