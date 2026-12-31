@@ -1,0 +1,12 @@
+[web]
+servera
+
+[db]
+serverb
+
+[test]
+serverc
+
+[prod:children]
+db
+web
