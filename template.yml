@@ -1,0 +1,8 @@
+---
+- name: Use templates/info.j2 to create /etc/info.txt
+  hosts: all
+  tasks:
+    - name: copy template to /etc/info.txt
+      ansible.builtin.template:
+        src: templates/info.j2
+        dest: /etc/info.txt

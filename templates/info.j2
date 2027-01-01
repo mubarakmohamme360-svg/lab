@@ -1,0 +1,4 @@
+Hostname: {{ ansible_facts['hostname'] }}
+IP address: {{ ansible_facts['default_ipv4']['address'] }}
+OS version: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
+
