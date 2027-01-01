@@ -1,0 +1,9 @@
+---
+- name: 
+  hosts: all
+  tasks:
+    - name: create the file /root/prod.txt
+      ansible.builtin.copy:
+        content: "production\n"
+        dest: /root/prod.txt
+      when: "'prod' in group_names"
