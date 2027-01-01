@@ -1,0 +1,14 @@
+---
+- name: Using loop to create bob, carl and dina
+  hosts: db
+  vars:
+    users:
+      - bob
+      - carl
+      - dina
+  tasks:
+    - name: create the user {{ item }}
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ users }}"
