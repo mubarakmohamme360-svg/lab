@@ -1,0 +1,16 @@
+---
+- name: create lab.conf
+  hosts: web
+  tasks:
+    - name: create /etc/httpd/conf.d/lab.conf
+      ansible.builtin.copy:
+        content: Servername servera
+        dest: /etc/httpd/conf.d/lab.conf
+      notify: restart httpd
+
+  handlers:
+    - name: restart httpd
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
+
