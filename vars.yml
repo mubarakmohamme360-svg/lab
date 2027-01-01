@@ -1,0 +1,10 @@
+---
+- name: Install package a variable
+  hosts: test
+  vars:
+    pkg: tmux
+  tasks:
+    - name: Use {{ pkg }} to install tmux
+      ansible.builtin.dnf:
+        name: "{{ pkg }}" 
+        state: present
