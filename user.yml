@@ -1,0 +1,16 @@
+---
+- name: Create group devops and user anna as supplementary of anna
+  hosts: all
+  tasks:
+    - name: create group user devops
+      ansible.builtin.group:
+        name: devops
+        state: present
+
+    - name: Create user anna and add as supplementary 
+      ansible.builtin.user:
+        name: anna
+        comment: Anna Jane Doe
+        state: present
+        shell: /bin/bash
+        groups: devops
