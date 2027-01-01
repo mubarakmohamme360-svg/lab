@@ -1,0 +1,7 @@
+---
+- name: Print hostname and total memory
+  hosts: all
+  tasks:
+    - name: Print hostname and memory
+      ansible.builtin.debug:
+        msg: "Host {{ ansible_facts['hostname'] }} has {{ ansible_facts['memtotal_mb'] }} MB of memory" 
