@@ -1,0 +1,25 @@
+---
+- name: Create files/motd and copy to /etc/motd
+  hosts: localhost
+  tasks:
+    - name: Create dir folder
+      ansible.builtin.file:
+        path: files
+        state: directory
+        mode: '0755'
+
+    - name: Create files/motd file
+      ansible.builtin.copy:
+        content: "Managed by Ansible\n"
+        dest: files/motd
+        mode: '0644'
+
+- name: copy files/motd to /etc/motd
+  hosts: all 
+  tasks:
+    - name: copy file to /etc/motd
+      ansible.builtin.copy:
+        src: files/motd
+        dest: /etc/motd
+        mode: '0644'   
+
